@@ -1,0 +1,9 @@
+{
+  "short_name": "Doc Editor",
+  "name": "Edit your MS Office documents",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#aacccc",
+  "icon": "office-center.png"
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>KEEP File uploader</title>
+    <script defer src="index.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Round Trip Edit Demo</h1>
+      </header>
+      <main>
+        <section class="outline" id="credentials">
+          <form id="credentials-form">
+            <p>
+              <label for="username-input">User Name</label>
+              <input type="text" id="username-input" />
+            </p>
+            <p>
+              <label for="password-input">Password</label>
+              <input type="password" id="password-input" />
+              <button id="login-btn" type="button">Login</button>
+            </p>
+          </form>
+        </section>
+        <section class="outline" id="doclists">
+          <h3>Document list</h3>
+          <ol id="doclist"></ol>
+        </section>
+        <section>
+          <form id="message-box">
+            <div disabled class="flex3" id="message">Status</div>
+          </form>
+        </section>
+        <section id="bottomlinks">
+          <a href="/">Home</a>
+          <a href="./">Start over</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
