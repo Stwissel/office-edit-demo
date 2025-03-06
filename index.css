@@ -1,12 +1,10 @@
 html {
-  font-family: 'Jetbrains Mono', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana,
-    sans-serif;
+  font-family: 'Jetbrains Mono', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
   margin: 20px;
-  font-family: 'Jetbrains Mono', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana,
-    sans-serif;
+  font-family: 'Jetbrains Mono', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #cccccc;
 }
 
@@ -92,8 +90,7 @@ section > form textarea {
   resize: none;
   width: 500px;
   height: 200px;
-  font-family: 'Jetbrains Mono', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana,
-    sans-serif;
+  font-family: 'Jetbrains Mono', Roboto, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 section > form select:hover,
@@ -136,4 +133,8 @@ img.icon {
 #bottomlinks {
   padding-top: 15px;
   text-align: center;
+}
+
+#wopiform {
+  display: none;
 }

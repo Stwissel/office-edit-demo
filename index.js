@@ -1,6 +1,10 @@
 /*
- * (C) 2022 HCL America Inc, All rights reserved
+ * (C) 2022, 2025 HCL America Inc, All rights reserved
  */
+
+const wopiClient = 'https://office.projectkeep.io/';
+const wopiHost = 'https://frascati.projectkeep.io/';
+
 const login = (un, pwd) => {
   fetch('/api/v1/auth', {
     method: 'POST',
@@ -66,11 +70,27 @@ const loadDocLists = () => {
           let li2 = document.createElement('li');
           if (file.endsWith('.docx')) {
             let a = document.createElement('a');
-            a.href = `ms-word:ofe|u|https://frascati.projectkeep.io/api/webdav-v1/demo/${doc['@unid']}/${file}`;
+            a.href = `ms-word:ofe|u|https://frascati.projectkeep.io/api/webdav-v1/attachment/demo/${doc['@unid']}/${file}`;
             a.appendChild(document.createTextNode(file));
             li2.appendChild(a);
+            li2.appendChild(document.createTextNode(' '));
+            addWopiLink(li2, doc['@unid'], file);
+          } else if (file.endsWith('.xlsx')) {
+            let a = document.createElement('a');
+            a.href = `ms-excel:ofe|u|https://frascati.projectkeep.io/api/webdav-v1/attachment/demo/${doc['@unid']}/${file}`;
+            a.appendChild(document.createTextNode(file));
+            li2.appendChild(a);
+            li2.appendChild(document.createTextNode(' '));
+            addWopiLink(li2, doc['@unid'], file);
+          } else if (file.endsWith('.pptx')) {
+            let a = document.createElement('a');
+            a.href = `ms-powerpoint:ofe|u|https://frascati.projectkeep.io/api/webdav-v1/attachment/demo/${doc['@unid']}/${file}`;
+            a.appendChild(document.createTextNode(file));
+            li2.appendChild(a);
+            li2.appendChild(document.createTextNode(' '));
+            addWopiLink(li2, doc['@unid'], file);
           } else {
-            li2.appendChild(document.createTextNode(file));
+            addWopiLink(li2, doc['@unid'], file);
           }
           ul.appendChild(li2);
         });
@@ -86,6 +106,22 @@ const loadDocLists = () => {
       console.error(err);
     })
     .finally(() => (document.body.style.cursor = 'default'));
+};
+
+const addWopiLink = (list, unid, fileName) => {
+  list.appendChild(document.createElement('br'));
+  const wopiLink = document.createElement('a');
+  wopiLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    launchWopi(unid, fileName);
+  });
+  wopiLink.href = '#';
+  wopiLink.appendChild(document.createTextNode(`Collabera: ${fileName}`));
+  list.appendChild(wopiLink);
+};
+
+const launchWopi = (unid, fileName) => {
+  alert(`Launching WOPI for ${unid}/${fileName}`);
 };
 
 const bootstrap = () => {
