@@ -2,8 +2,8 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KEEP File uploader</title>
-    <script defer src="index.js" charset="utf-8"></script>
     <link rel="stylesheet" href="index.css" />
   </head>
   <body>
@@ -27,7 +27,16 @@
         </section>
         <section class="outline" id="doclists">
           <h3>Document list</h3>
-          <ol id="doclist"></ol>
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Office</th>
+                <th>Collabera</th>
+              </tr>
+            </thead>
+            <tbody id="doclist"></tbody>
+          </table>
         </section>
         <section>
           <form id="message-box">
@@ -43,5 +52,6 @@
     <form id="wopiform" enctype="multipart/form-data" method="post" target="_blank" action="#">
       <input name="access_token" id="access_token" />
     </form>
+    <script type="module" src="/src/index.js"></script>
   </body>
 </html>

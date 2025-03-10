@@ -1,0 +1,16 @@
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://frascati.projectkeep.io',
+        changeOrigin: true
+      },
+      '/wopi': {
+        target: 'https://frascati.projectkeep.io',
+        changeOrigin: true
+      }
+    }
+  }
+});
