@@ -28,10 +28,10 @@ body {
 }
 
 header {
-  background-image: url('office-center.png');
+  background-image: url('/office-center.png');
   background-repeat: no-repeat;
-  height: 200px;
-  padding-left: 200px;
+  height: 100px;
+  padding-left: 170px;
   vertical-align: text-bottom;
   text-align: center;
 }
