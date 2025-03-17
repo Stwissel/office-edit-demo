@@ -7,8 +7,8 @@ export default defineConfig({
         target: 'https://frascati.projectkeep.io',
         changeOrigin: true
       },
-      '/wopi': {
-        target: 'https://frascati.projectkeep.io',
+      '/hosting': {
+        target: 'https://office.projectkeep.io',
         changeOrigin: true
       }
     }

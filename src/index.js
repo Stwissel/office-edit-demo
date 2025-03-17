@@ -127,7 +127,7 @@ const appendWopiLink = (parent, unid, fileName) => {
 };
 
 const launchWopi = (unid, fileName) => {
-  fetch(`/wopi/filetoken`, {
+  fetch(`/api/wopi/filetoken?dataSource=demo`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -146,12 +146,9 @@ const launchWopi = (unid, fileName) => {
       return res.json();
     })
     .then((json) => {
-      let file_id = json.file_id;
-      let file_token = json.file_token;
-      // TODO token_expiration
-
-      let wopiUrl = `${coolUrl}WOPISrc=${wopiHost}/wopi/files/${file_id}`;
-      alert('Wopi URL: ' + wopiUrl);
+      const file_id = json.file_id;
+      const file_token = json.access_token;
+      const wopiUrl = `${coolUrl}WOPISrc=${wopiHost}/api/wopi/files/${file_id}`;
       const form = document.getElementById('wopiform');
       form.action = wopiUrl;
       const token = document.getElementById('access_token');
@@ -165,7 +162,7 @@ const launchWopi = (unid, fileName) => {
 };
 
 const queryWopi = (wopiClient) => {
-  fetch(wopiClient + '/hosting/discovery', {
+  fetch(`${wopiClient}/hosting/discovery`, {
     method: 'GET'
   })
     .then((res) => {
@@ -182,6 +179,7 @@ const queryWopi = (wopiClient) => {
         const urlsrc = actions[0].getAttribute('urlsrc');
         console.log('urlsrc:', urlsrc);
         coolUrl = urlsrc;
+        statusMsg(`Wopi URL: ${coolUrl}`);
       } else {
         throw new Error('No action elements found');
       }
